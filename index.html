@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f9ff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#050914" media="(prefers-color-scheme: dark)">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Gym">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>Workout · Gym Tracker</title>
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/gym.css">
+
+  <!-- Runs before the page paints, so a saved light/dark choice never "flashes" the wrong theme. -->
+  <script>
+    try {
+      var saved = JSON.parse(localStorage.getItem('gym-tracker:v1'));
+      var theme = (saved && saved.settings && saved.settings.theme) || 'time';
+      var h = new Date().getHours();
+      if (theme === 'time') theme = h >= 7 && h < 17 ? 'light' : 'dark';
+      if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <main id="view" class="view" tabindex="-1"></main>
+
+  <nav class="tabbar" aria-label="Main">
+    <a href="#workout" data-tab="workout">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg>
+      <span>Workout</span>
+    </a>
+    <a href="#calendar" data-tab="calendar">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+      <span>Calendar</span>
+    </a>
+    <a href="#progress" data-tab="progress">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4M4 20h16"/><path d="m7.5 15 3.5-4 3 2.5 5-6"/></svg>
+      <span>Progress</span>
+    </a>
+    <a href="#routines" data-tab="routines">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg>
+      <span>Routines</span>
+    </a>
+  </nav>
+
+  <div id="overlay-root"></div>
+  <div id="toast-root" aria-live="polite"></div>
+
+  <script>
+    if (location.protocol === 'file:') {
+      document.getElementById('view').innerHTML =
+        '<section class="card pad" style="margin-top:48px;text-align:center;padding:28px 20px">' +
+        '<h2 style="font-size:22px;margin-bottom:8px">Open the app through its launcher</h2>' +
+        '<p style="color:var(--ink-2)">Browsers don\'t run this app\'s code when index.html is opened as a file. ' +
+        'In this folder, double-click <b>Open Gym Tracker.cmd</b>. It starts a small local server and opens ' +
+        '<b>http://localhost:5501</b> in your browser.</p></section>';
+    }
+  </script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
